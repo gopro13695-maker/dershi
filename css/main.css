@@ -1,0 +1,408 @@
+/* Главная страница «держи» по дизайн-системе, версия 1. Эталон 1920 × 1080.
+   Все значения — через токены css/tokens.css (копия assets/tokens.css скилла).
+   Статусы значений — references/decisions.md скилла дизайн-системы.
+   «предл.» — предложение, владельцем не подтверждено. */
+
+* ,
+*::before,
+*::after { box-sizing: border-box; }
+
+a { color: inherit; text-decoration: none; }
+
+/* Кольцо фокуса — предл. */
+:focus-visible {
+  outline: var(--ds-focus-ring-width) var(--ds-focus-ring-style) var(--ds-focus-ring-color);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+/* Переходы — предл. */
+.ds-btn,
+.ds-cart {
+  transition:
+    background-color var(--ds-motion-duration-fast) var(--ds-motion-easing-standard),
+    color var(--ds-motion-duration-fast) var(--ds-motion-easing-standard),
+    opacity var(--ds-motion-duration-fast) var(--ds-motion-easing-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ===== Шапка: header.* ===== */
+.ds-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--ds-z-index-header);
+  display: flex;
+  align-items: center; /* предл.: в макете контролы на 12 и 13 px */
+  gap: var(--ds-header-gap);
+  height: var(--ds-header-height);
+  padding: 0 var(--ds-header-padding-x);
+  background: var(--ds-header-bg);
+  border-bottom: var(--ds-header-border-bottom-width) solid var(--ds-header-border-bottom-color);
+}
+.ds-logo {
+  flex: none;
+  white-space: nowrap;
+  /* Логотип отцентрован визуально — решение владельца, 05.12.2026.
+     Замер Mabry Pro Bold 72 px: над базовой 35 px, под базовой 13–14 px («р»), базовая
+     на 63 px из 72. Сдвиг по крайним точкам чернил (−16 px) владелец отверг — «высоко»:
+     глаз почти не учитывает тонкий выносной штрих. Подобрано по скриншотам с линией
+     через центр шапки: −9 px держит блок строчных букв симметрично относительно
+     центра, хвост «р» выступает вниз примерно как «у» в подписях кнопок. */
+  transform: translateY(-9px);
+}
+
+/* ===== Кнопка контурная: button.* ===== */
+.ds-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-button-gap);
+  height: var(--ds-button-height);
+  padding: 0 var(--ds-button-padding-x);
+  border: var(--ds-button-border-width) solid var(--ds-button-border-color);
+  border-radius: var(--ds-button-radius);
+  background: var(--ds-button-bg);
+  color: var(--ds-button-text-color);
+  white-space: nowrap;
+}
+.ds-btn:hover { background: var(--ds-button-bg-hover); }
+.ds-btn:active {
+  background: var(--ds-button-bg-active);
+  color: var(--ds-button-active-text-color);
+}
+.ds-btn__icon {
+  flex: none;
+  width: var(--ds-button-icon-size);
+  height: var(--ds-button-icon-size);
+}
+/* Ширины контролов шапки — из макета: сумма равна 1920 без запаса. */
+.ds-btn--business { width: 236px; }
+.ds-btn--address  { width: 338px; }
+.ds-btn--icon {
+  width: var(--ds-button-icon-only-size);
+  padding: 0 var(--ds-button-icon-only-padding);
+  justify-content: center;
+}
+/* Как в макете: у «Войти» 14 px слева и между иконкой и подписью.
+   Система унифицирует до 20 (предл.) — тогда шапка перестаёт помещаться в 1920. */
+.ds-btn--login { width: 191px; padding-left: 14px; gap: 14px; }
+
+/* ===== Кнопка «Поиск»: searchTrigger.* ===== */
+/* Поиск — единственный гибкий элемент шапки: занимает всё свободное место, но не шире
+   542 px (searchTrigger.width, макет) и не уже 240 px (минимум — предл., в системе
+   не определён). Так шапка собирается без переломов, пока помещается минимум. */
+.ds-search {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 240px;
+  max-width: var(--ds-search-trigger-width);
+}
+.ds-search__icon {
+  /* Лупа одного размера с остальными иконками шапки — решение владельца, 05.12.2026
+     (в макете 28 px). У иконок Solar видима 20 из 24 единиц сетки — 36,7 px в поле 44 px.
+     У лупы видима 26,5 из 28 единиц, поэтому её поле равно 38,7 px: 26,5 / 28 × 38,7 ≈ 36,7. */
+  --ds-loupe-size: 38.7px;
+  position: absolute;
+  left: var(--ds-search-trigger-padding-x);
+  top: calc(50% - var(--ds-loupe-size) / 2);
+  width: var(--ds-loupe-size);
+  height: var(--ds-loupe-size);
+}
+/* Надпись по центру поля — решение; точный центр вместо сдвига на 3,5 px — предл. */
+.ds-search__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - var(--ds-text-style-label-line-height) / 2);
+  text-align: var(--ds-search-trigger-text-align);
+  pointer-events: none;
+}
+
+/* ===== Шаблон страницы ===== */
+/* Правая колонка закреплена относительно окна. Отступ справа равен 30 промежуток +
+   489 колонка + 30 поле, основная область = ширина окна − 579 (foundations §5).
+   При высоте окна меньше 1080 панель укорачивается по формуле высота − 280, корзина
+   остаётся внизу на виду, прокручивается только основная область — предл.:
+   в системе для таких высот есть только формула высоты панели. */
+.ds-layout {
+  padding: var(--ds-space-30);
+  padding-right: calc(var(--ds-size-rail-width) + var(--ds-space-30) * 2);
+}
+.ds-main { min-width: 0; }
+.ds-rail {
+  position: fixed;
+  top: calc(var(--ds-header-height) + var(--ds-space-30));
+  right: var(--ds-space-30);
+  z-index: var(--ds-z-index-rail);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-30);
+  width: var(--ds-size-rail-width);
+}
+
+/* ===== Карточка категории: categoryCard.* ===== */
+.ds-categories-wrap { position: relative; }
+/* Затухание ряда категорий показывается только в режиме ленты (медиазапрос ниже) */
+.ds-categories-fade { display: none; }
+.ds-categories {
+  display: flex;
+  gap: var(--ds-space-30);
+}
+.ds-category {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  /* 400 px при достаточной ширине (как в макете); ниже карточки плавно сжимаются,
+     оставаясь квадратными (предл. по responsive.md). Заголовок «Рестораны»
+     помещается, пока карточка не меньше 269 px (~ширина окна 1446). */
+  width: min(var(--ds-category-card-size), calc((100% - 60px) / 3));
+  aspect-ratio: var(--ds-category-card-aspect-ratio);
+  /* Контейнер для масштабирования рендера вместе с карточкой (предл.:
+     при масштабировании — пропорционально, foundations §10). */
+  container-type: size;
+  border-radius: var(--ds-category-card-radius);
+  background: var(--ds-category-card-bg);
+}
+.ds-category__title {
+  position: absolute;
+  z-index: 1;
+  top: var(--ds-category-card-padding);
+  left: var(--ds-category-card-padding);
+  margin: 0;
+  color: var(--ds-category-card-title-color);
+}
+/* Рендер крупнее карточки. Размеры и смещения из foundations §10 переведены
+   в cqw — долю карточки 400: 565 = 141,25cqw, 18 = 4,5cqw, −38 = −9,5cqw
+   и т. д. — композиция масштабируется пропорционально карточке. */
+.ds-category__art {
+  position: absolute;
+  pointer-events: none;
+}
+.ds-category--food     .ds-category__art { width: 141.25cqw; height: 141.25cqw; left: 4.5cqw;    top: -9.5cqw; }
+.ds-category--market   .ds-category__art { width: 238.25cqw; height: 238.25cqw; left: -62.75cqw; top: -48.75cqw; }
+.ds-category--pharmacy .ds-category__art { width: 194.5cqw;  height: 194.5cqw;  left: -28cqw;    top: -25.5cqw; }
+
+/* ===== Заголовок со стрелкой, «внутри строки»: sectionHeading.inline.* ===== */
+.ds-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-section-heading-inline-gap);
+  margin: var(--ds-section-heading-inline-margin-top) 0 var(--ds-section-heading-inline-margin-bottom);
+}
+.ds-section-title h2 { margin: 0; }
+
+/* ===== Лента: carousel.* ===== */
+.ds-feed-wrap { position: relative; }
+.ds-feed {
+  display: flex;
+  gap: var(--ds-carousel-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ds-feed::-webkit-scrollbar { display: none; }
+.ds-feed-fade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: var(--ds-z-index-fade);
+  width: var(--ds-carousel-fade-width);
+  height: 100%;
+  background: var(--ds-carousel-fade-gradient);
+  pointer-events: none; /* предл. */
+}
+/* Затухание показывает, что дальше есть ещё карточки; в конце списка его нет
+   (класс is-end ставит скрипт в index.html — предл.: признак конца в системе
+   не определён). */
+.ds-feed-wrap.is-end .ds-feed-fade { display: none; }
+
+/* ===== Карточка ресторана: restaurantCard.* ===== */
+.ds-restaurant {
+  display: block;
+  width: var(--ds-restaurant-card-width);
+  height: var(--ds-restaurant-card-height);
+  overflow: hidden;
+  border-radius: var(--ds-restaurant-card-radius);
+  background: var(--ds-restaurant-card-bg);
+}
+.ds-restaurant__photo {
+  display: block;
+  width: var(--ds-restaurant-card-width);
+  height: var(--ds-restaurant-card-photo-height);
+  object-fit: cover;
+  border-radius: var(--ds-restaurant-card-photo-radius);
+}
+/* Обложка-фото блюд на прозрачном фоне (квадрат 584×584 у Додо): вписывается
+   целиком, не обрезается, на белой подложке. */
+.ds-restaurant__photo--contain {
+  object-fit: contain;
+  background: #ffffff;
+}
+/* Иконка приложения на однотонном фирменном фоне: вписана целиком,
+   поля — цвет фона самой иконки (Пятёрочка #20AD51, замер по углам). */
+.ds-restaurant__photo--icon {
+  object-fit: contain;
+  background: #20AD51;
+}
+.ds-restaurant__name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: var(--ds-restaurant-card-photo-to-name) var(--ds-restaurant-card-padding-x) 0;
+  color: var(--ds-restaurant-card-title-color);
+  white-space: nowrap;
+}
+.ds-restaurant__name h3 { margin: 0; }
+.ds-restaurant__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: var(--ds-restaurant-card-name-to-meta) var(--ds-restaurant-card-padding-x) 0;
+  color: var(--ds-restaurant-card-meta-color);
+  white-space: nowrap;
+}
+.ds-restaurant__item {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-restaurant-card-meta-gap); /* предл.; в макете 10 и 6 */
+}
+.ds-restaurant__icon {
+  flex: none;
+  width: var(--ds-restaurant-card-meta-icon-size);
+  height: var(--ds-restaurant-card-meta-icon-size);
+}
+/* Фото-заглушка: плоский силуэт одним цветом color.gray.200 на поверхности карточки —
+   приём пустого состояния системы (предл., patterns §4). Настоящие фото — материалы
+   владельца; в макете есть только фото «Бургер Кинг». */
+.ds-restaurant__photo--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ds-photo-sil {
+  width: 150px;
+  height: 150px;
+  color: var(--ds-empty-state-illustration-color);
+}
+/* фигуры без явного fill красятся в цвет иконки (иначе SVG-дефолт — чёрный);
+   fill="none" у контурных силуэтов не трогаем */
+.ds-photo-sil :is(path, rect, circle):not([fill]) { fill: currentColor; }
+
+/* ===== Секции главной ===== */
+/* Между секциями 30 px — межблочный промежуток (foundations §4). Отступ 40 над
+   заголовком подтверждён только после ряда категорий; у остальных секций заголовок
+   идёт после ленты, сверху 0, промежуток даёт сама секция (предл.). */
+.ds-section + .ds-section { margin-top: var(--ds-space-30); }
+.ds-section + .ds-section .ds-section-title { margin-top: 0; }
+
+/* ===== Боковая панель: sidePanel.* ===== */
+.ds-panel {
+  position: relative;
+  flex: none;
+  overflow: hidden; /* пакет пустого состояния обрезается справа, как в макете */
+  height: var(--ds-side-panel-height);
+  padding: var(--ds-side-panel-padding);
+  border-radius: var(--ds-side-panel-radius);
+  background: var(--ds-side-panel-bg);
+}
+.ds-panel__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: var(--ds-semantic-text-primary);
+}
+.ds-panel__head h2 { margin: 0; }
+
+/* ===== Пустое состояние: emptyState.* ===== */
+.ds-empty__art {
+  position: absolute;
+  left: 125.5px; /* 489 + 100 (обрез справа, как в макете) − 463,5 */
+  top: 185px;
+  color: var(--ds-empty-state-illustration-color);
+  pointer-events: none;
+}
+.ds-empty__text {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: calc(50% - var(--ds-text-style-heading-line-height) / 2); /* центр панели */
+  margin: 0;
+  text-align: var(--ds-empty-state-text-align);
+  color: var(--ds-empty-state-text-color);
+  /* «:(» — два символа, а не смайлик-лигатура Mabry Pro — решение владельца, 05.12.2026. */
+  font-feature-settings: "liga" 0, "clig" 0, "calt" 0;
+}
+
+/* ===== Плашка корзины: cartBar.* ===== */
+.ds-cart {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-cart-bar-gap);
+  height: var(--ds-cart-bar-height);
+  padding: 0 var(--ds-cart-bar-padding-x);
+  border-radius: var(--ds-cart-bar-radius);
+  background: var(--ds-cart-bar-bg);
+  white-space: nowrap;
+}
+.ds-cart span:first-child { color: var(--ds-cart-bar-primary-color); }
+.ds-cart__hint { color: var(--ds-cart-bar-secondary-color); }
+.ds-cart:hover  { opacity: var(--ds-cart-bar-hover-opacity); }  /* предл. */
+.ds-cart:active { opacity: var(--ds-cart-bar-active-opacity); } /* предл. */
+
+/* ===== Адаптив =====
+   Подтверждены только границы: эталон 1920 × 1080 и минимум 1280 px. Сам адаптив
+   нужен — решение владельца, 05.12.2026; правил поведения между 1280 и 1920
+   в системе нет, поэтому всё ниже — предложения по расчётам
+   references/responsive.md и ждёт подтверждения владельца. */
+
+/* Шапка. Поиск сжимается первым. Когда ему остаётся около 260 px, подпись
+   «Выбрать адрес» прячется (освобождает 262 px), и поиск снова получает место.
+   1639 px — ширина окна, при которой поиск в полной шапке равен 262 px:
+   1639 − 60 полей − 1317 на остальные контролы и промежутки. */
+@media (max-width: 1639px) {
+  .ds-btn--address {
+    width: var(--ds-button-icon-only-size);
+    padding: 0 var(--ds-button-icon-only-padding);
+    justify-content: center;
+  }
+  .ds-btn--address .ds-text-label { display: none; }
+}
+/* Ниже 1378 px поиск снова дошёл бы до 262 px — прячется подпись «Войти» (−115 px);
+   при 1280 поиск равен 279 px. */
+@media (max-width: 1378px) {
+  .ds-btn--login {
+    width: var(--ds-button-icon-only-size);
+    padding: 0 var(--ds-button-icon-only-padding);
+    justify-content: center;
+  }
+  .ds-btn--login .ds-text-label { display: none; }
+}
+
+/* Категории. От 1839 до 1465 px карточки плавные и квадратные (правило выше).
+   Ниже 1465 px в три колонки не помещаются заголовки — ряд становится лентой
+   с прокруткой и затуханием, карточки снова 400 px (предл. по образцу ленты
+   ресторанов; диапазон 1280–1445 в системе отмечен как отложенный). */
+@media (max-width: 1464px) {
+  .ds-categories {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ds-categories::-webkit-scrollbar { display: none; }
+  .ds-category { width: var(--ds-category-card-size); }
+  .ds-categories-wrap:not(.is-end) .ds-categories-fade {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: var(--ds-z-index-fade);
+    width: var(--ds-carousel-fade-width);
+    height: 100%;
+    background: var(--ds-carousel-fade-gradient);
+    pointer-events: none;
+  }
+}

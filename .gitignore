@@ -1,0 +1,14 @@
+# служебные папки и секреты — не публикуем
+.zcode/
+scripts/
+scrape/
+recovery/
+mockups/
+smoke-html/
+figma-data/
+plugins/
+*.log
+*.sqlite
+*.sqlite-wal
+*.jsonl
+__pycache__/

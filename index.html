@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>держи</title>
+<!-- Обещание бренда (решение), размещение в description — предл. -->
+<meta name="description" content="Привезём чужое как своё: проверенное, целое, вовремя. Не так — вернём деньги без спора.">
+<!--
+  Главная страница сайта «держи» по дизайн-системе, версия 1. Эталон 1920 × 1080.
+  Токены — css/tokens.css (копия assets/tokens.css скилла). Раскладка — css/main.css.
+
+  Не из системы:
+    - иконки: Solar Bold (480 Design), скачаны из открытого набора Iconify, собраны
+      в инлайн-спрайт <symbol> — чтобы красились через currentColor (белые при
+      нажатии кнопок). Лицензия CC BY 4.0 — указание авторства обязательно;
+    - лупа «Поиска» — самодельный вектор, как в системе; поле 38,7 px — видимая часть
+      36,7 px, как у иконок Solar в поле 44 px (решение владельца, 05.12.2026);
+    - логотип отцентрован визуально (компенсация метрик шрифта, -9 px — решение
+      владельца, 05.12.2026);
+    - «Тут пока пусто:(» — символы «:(», смайлик-лигатура Mabry Pro отключена
+      (решение владельца, 05.12.2026);
+    - велосипедист в мете утолщён обводкой 1,5 (24-сетка) до толщины иконки
+      среднего чека (решение владельца, 05.12.2026);
+    - 3D-рендеры категорий и фото «Бургер Кинг» — изображения из Figma-файла
+      «Dershi» (assets/img/);
+    - фото остальных заведений: плоские силуэты одним цветом color.gray.200 на
+      поверхности карточки — приём пустого состояния (предл., patterns §4);
+      настоящие фото подтягиваются из открытых источников в конце работы
+      (решение владельца, 05.12.2026);
+    - названия заведений — реальные сети Москвы (решение владельца, 05.12.2026:
+      «это пока прототип, если с кем-то не договоримся — заменим»); рейтинги,
+      чеки и время — правдоподобные заполнители, не обещания бренда.
+
+  Решения владельца от 05.12.2026: лицензия на Mabry Pro для веба есть; правая
+  колонка нужна на всех страницах, связанных с заказом; адаптив нужен — правила
+  1280-1919 px в системе не подтверждены, реализация в main.css — предложения
+  по расчётам references/responsive.md.
+
+  Ссылки: карточки заведений ведут на страницу ресторана (restaurant.html?r=…,
+  меню каждого заведения — js/restaurants.js), «Войти» — на id.html, кнопка
+  с билетом — на coupons.html, категории и шевроны секций — на анкоры секций.
+  Решения владельца от 05.12.2026: глобус — смена языка без отдельной страницы,
+  «Бизнесу» — на «держи бизнес». Заглушки href="#" — страницы «держи бизнес»,
+  поиска, выбора адреса, корзины и истории заказов не разработаны.
+-->
+<link rel="stylesheet" href="css/tokens.css?v=2">
+<link rel="stylesheet" href="css/main.css?v=2">
+</head>
+<body class="ds-page">
+
+<!-- Спрайт иконок Solar Bold © 480 Design, CC BY 4.0.
+     #ds-i-bike несёт обводку 1,5 — решение владельца о толщине. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ds-i-case" viewBox="0 0 24 24"><path fill="currentColor" d="M20.9941 13.8682C20.964 16.9825 20.7816 19.8504 19.6816 20.8281C18.3636 21.9996 16.2425 22 12 22C7.75755 22 5.63639 21.9995 4.31836 20.8281C3.21839 19.8504 3.03597 16.9825 3.00586 13.8682L8.01074 15.3691C8.08699 16.1017 8.56257 16.7407 9.25684 17.0186L9.95703 17.2988C11.2683 17.8233 12.7317 17.8233 14.043 17.2988L14.7432 17.0186C15.4374 16.7407 15.913 16.1017 15.9893 15.3691L20.9941 13.8682ZM14 12.5C14.2761 12.5 14.5 12.7239 14.5 13V15.1611C14.5 15.3656 14.3754 15.55 14.1855 15.626L13.4854 15.9062C12.5319 16.2875 11.4681 16.2875 10.5146 15.9062L9.81445 15.626C9.62462 15.55 9.5 15.3656 9.5 15.1611V13C9.5 12.7239 9.72386 12.5 10 12.5H14ZM13.4395 2.25C13.5528 2.24998 13.6411 2.24984 13.7246 2.25488C14.785 2.31911 15.7141 2.9889 16.1104 3.97461C16.1415 4.05211 16.1693 4.13582 16.2051 4.24316L16.208 4.25293C16.2914 4.47725 16.4833 4.73179 16.751 4.93555C16.7806 4.95812 16.8101 4.97991 16.8398 5C18.9937 5.00251 20.1186 5.04232 20.8936 5.67285C21.0525 5.80219 21.1978 5.94749 21.3271 6.10645C22.0001 6.93355 22 8.15922 22 10.6094C22 11.2308 22.0003 11.5418 21.8496 11.7842C21.8202 11.8314 21.7868 11.8763 21.75 11.918C21.5611 12.132 21.2631 12.2209 20.668 12.3994L16 13.7998V13C16 11.8954 15.1046 11 14 11H10C8.89543 11 8 11.8954 8 13V13.7998L3.33203 12.3994C2.73688 12.2209 2.4389 12.132 2.25 11.918C2.2132 11.8763 2.17976 11.8314 2.15039 11.7842C1.99968 11.5418 2 11.2308 2 10.6094C2 8.15922 1.99987 6.93355 2.67285 6.10645C2.80219 5.94749 2.9475 5.80219 3.10645 5.67285C3.88138 5.04232 5.00625 5.00251 7.16016 5C7.18994 4.97992 7.21936 4.95812 7.24902 4.93555C7.51674 4.73178 7.70858 4.47718 7.79199 4.25293C7.82993 4.13913 7.85872 4.054 7.89062 3.97461C8.28688 2.98892 9.21498 2.31913 10.2754 2.25488C10.3589 2.24983 10.4472 2.24998 10.5605 2.25H13.4395ZM10.3662 3.75195C9.8842 3.78115 9.46235 4.08613 9.28223 4.53418C9.27072 4.56284 9.25743 4.59899 9.21875 4.71484L9.2168 4.7207L9.21484 4.72754L9.20215 4.76562L9.2002 4.77051L9.19629 4.78125L9.19238 4.79297L9.1875 4.80469L9.18262 4.81445L9.18164 4.81836C9.15749 4.87982 9.13043 4.94044 9.10156 5H14.8984C14.8695 4.94037 14.8425 4.87989 14.8184 4.81836L14.8174 4.81445L14.8125 4.80469L14.8086 4.79297L14.8037 4.78125L14.7998 4.77051L14.7979 4.76562L14.7852 4.72754L14.7832 4.7207L14.7812 4.71484C14.7421 4.59759 14.7301 4.56237 14.7188 4.53418C14.5386 4.08613 14.1158 3.78115 13.6338 3.75195C13.6016 3.75002 13.5616 3.75 13.4189 3.75H10.5811C10.438 3.75 10.3984 3.75001 10.3662 3.75195Z"/></symbol>
+  <symbol id="ds-i-map" viewBox="0 0 24 24"><path fill="currentColor" d="M2.43627 5.1464C2 5.64299 2 6.49442 2 8.19727V17.5906C2 18.7965 2 19.3995 2.3146 19.8535C2.62919 20.3075 3.17921 20.4981 4.27924 20.8795L5.57343 21.3282C6.27436 21.5712 6.81371 21.7582 7.26633 21.8786C7.5616 21.9571 7.83333 21.7254 7.83333 21.4198V6.26964C7.83333 6.02072 7.64964 5.81065 7.40837 5.74945C7.01914 5.65072 6.55127 5.48852 5.91002 5.2662C4.35676 4.72771 3.58014 4.45847 2.98922 4.73189C2.77941 4.82897 2.59116 4.97009 2.43627 5.1464Z"/><path fill="currentColor" d="M12.6204 3.4805L11.0844 4.5455C10.5287 4.93078 10.1215 5.21314 9.77375 5.41446C9.60895 5.50986 9.5 5.68245 9.5 5.87288V20.9198C9.5 21.2904 9.88398 21.5218 10.1962 21.3221C10.5312 21.1077 10.9149 20.8417 11.3796 20.5195L12.9156 19.4545C13.4712 19.0692 13.8785 18.7868 14.2262 18.5855C14.3911 18.4901 14.5 18.3175 14.5 18.1271V3.08018C14.5 2.70959 14.116 2.4782 13.8038 2.67791C13.4688 2.89225 13.0851 3.15828 12.6204 3.4805Z"/><path fill="currentColor" d="M19.7208 3.12048L18.4266 2.6718C17.7256 2.42877 17.1863 2.24182 16.7337 2.12142C16.4384 2.04287 16.1667 2.27464 16.1667 2.58018V17.7303C16.1667 17.9793 16.3504 18.1893 16.5916 18.2505C16.9809 18.3493 17.4488 18.5115 18.09 18.7338C19.6432 19.2723 20.4199 19.5415 21.0108 19.2681C21.2206 19.171 21.4088 19.0299 21.5637 18.8536C22 18.357 22 17.5056 22 15.8027V6.40943C22 5.20344 22 4.60045 21.6854 4.14649C21.3708 3.69252 20.8208 3.50184 19.7208 3.12048Z"/></symbol>
+  <symbol id="ds-i-ticket" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M9.99502 4H14.005C17.7856 4 19.6759 4 20.8504 5.17157C21.6591 5.97823 21.911 7.12339 21.9894 8.98947C22.005 9.35954 22.0128 9.54458 21.9437 9.66803C21.8745 9.79147 21.5987 9.94554 21.0469 10.2537C20.4341 10.5959 20.0199 11.2497 20.0199 12C20.0199 12.7503 20.4341 13.4041 21.0469 13.7463C21.5987 14.0545 21.8745 14.2085 21.9437 14.332C22.0128 14.4554 22.005 14.6405 21.9894 15.0105C21.911 16.8766 21.6591 18.0218 20.8504 18.8284C19.6759 20 17.7856 20 14.005 20H9.99502C6.21438 20 4.32407 20 3.14958 18.8284C2.34091 18.0218 2.08903 16.8766 2.01058 15.0105C1.99502 14.6405 1.98724 14.4554 2.05634 14.332C2.12545 14.2085 2.40133 14.0545 2.95308 13.7463C3.56586 13.4041 3.98007 12.7503 3.98007 12C3.98007 11.2497 3.56586 10.5959 2.95308 10.2537C2.40133 9.94554 2.12545 9.79147 2.05634 9.66802C1.98724 9.54458 1.99502 9.35954 2.01058 8.98947C2.08903 7.12339 2.34091 5.97823 3.14958 5.17157C4.32407 4 6.21439 4 9.99502 4ZM15.5478 8.46967C15.8415 8.76256 15.8415 9.23744 15.5478 9.53033L9.53289 15.5303C9.23927 15.8232 8.76321 15.8232 8.46959 15.5303C8.17596 15.2374 8.17596 14.7626 8.46959 14.4697L14.4845 8.46967C14.7782 8.17678 15.2542 8.17678 15.5478 8.46967ZM14.5149 15.5C15.0686 15.5 15.5174 15.0523 15.5174 14.5C15.5174 13.9477 15.0686 13.5 14.5149 13.5C13.9613 13.5 13.5124 13.9477 13.5124 14.5C13.5124 15.0523 13.9613 15.5 14.5149 15.5ZM9.50248 10.5C10.0561 10.5 10.505 10.0523 10.505 9.5C10.505 8.94772 10.0561 8.5 9.50248 8.5C8.94882 8.5 8.49999 8.94772 8.49999 9.5C8.49999 10.0523 8.94882 10.5 9.50248 10.5Z" clip-rule="evenodd"/></symbol>
+  <symbol id="ds-i-globe" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M2.02734 11.25C2.41087 6.07745 6.72909 2 11.9996 2C11.1688 2 10.429 2.36421 9.82044 2.92113C9.21492 3.47525 8.70322 4.24878 8.28934 5.16315C7.87303 6.08292 7.54964 7.15868 7.33077 8.32611C7.15531 9.26194 7.04854 10.2485 7.01295 11.25H2.02734ZM2.02734 12.75H7.01295C7.04854 13.7515 7.15531 14.7381 7.33077 15.6739C7.54964 16.8413 7.87303 17.9171 8.28934 18.8368C8.70322 19.7512 9.21492 20.5247 9.82044 21.0789C10.429 21.6358 11.1688 22 11.9996 22C6.72909 22 2.41087 17.9226 2.02734 12.75Z" clip-rule="evenodd"/><path fill="currentColor" d="M11.9996 3.39535C11.7246 3.39535 11.3694 3.51236 10.9562 3.89042C10.5401 4.27126 10.1235 4.86815 9.75536 5.68137C9.38971 6.4892 9.0928 7.46441 8.88848 8.55419C8.72757 9.41242 8.62775 10.3222 8.59272 11.25H15.4066C15.3715 10.3222 15.2717 9.41242 15.1108 8.5542C14.9065 7.46441 14.6096 6.48921 14.2439 5.68137C13.8758 4.86815 13.4592 4.27126 13.043 3.89042C12.6299 3.51236 12.2747 3.39535 11.9996 3.39535Z"/><path fill="currentColor" d="M8.88848 15.4458C9.0928 16.5356 9.38971 17.5108 9.75536 18.3186C10.1235 19.1319 10.5401 19.7287 10.9562 20.1096C11.3694 20.4876 11.7246 20.6047 11.9996 20.6047C12.2746 20.6047 12.6299 20.4876 13.043 20.1096C13.4592 19.7287 13.8758 19.1319 14.2439 18.3186C14.6096 17.5108 14.9065 16.5356 15.1108 15.4458C15.2717 14.5876 15.3715 13.6778 15.4066 12.75H8.59272C8.62775 13.6778 8.72757 14.5876 8.88848 15.4458Z"/><path fill="currentColor" d="M11.9996 2C12.8305 2 13.5703 2.36421 14.1788 2.92113C14.7844 3.47525 15.2961 4.24878 15.7099 5.16315C16.1263 6.08292 16.4496 7.15868 16.6685 8.32612C16.844 9.26194 16.9507 10.2485 16.9863 11.25H21.9719C21.5884 6.07745 17.2702 2 11.9996 2Z"/><path fill="currentColor" d="M16.6685 15.6739C16.4496 16.8413 16.1263 17.9171 15.7099 18.8368C15.2961 19.7512 14.7844 20.5247 14.1788 21.0789C13.5703 21.6358 12.8305 22 11.9996 22C17.2702 22 21.5884 17.9226 21.9719 12.75H16.9863C16.9507 13.7515 16.844 14.7381 16.6685 15.6739Z"/></symbol>
+  <symbol id="ds-i-smile" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM8.39747 15.5534C8.64413 15.2206 9.11385 15.1508 9.44661 15.3975C10.175 15.9373 11.0541 16.25 12 16.25C12.9459 16.25 13.825 15.9373 14.5534 15.3975C14.8862 15.1508 15.3559 15.2206 15.6025 15.5534C15.8492 15.8862 15.7794 16.3559 15.4466 16.6025C14.4742 17.3233 13.285 17.75 12 17.75C10.715 17.75 9.5258 17.3233 8.55339 16.6025C8.22062 16.3559 8.15082 15.8862 8.39747 15.5534ZM16 10.5C16 11.3284 15.5523 12 15 12C14.4477 12 14 11.3284 14 10.5C14 9.67157 14.4477 9 15 9C15.5523 9 16 9.67157 16 10.5ZM9 12C9.55228 12 10 11.3284 10 10.5C10 9.67157 9.55228 9 9 9C8.44772 9 8 9.67157 8 10.5C8 11.3284 8.44772 12 9 12Z" clip-rule="evenodd"/></symbol>
+  <symbol id="ds-i-money" viewBox="0 0 24 24"><path fill="currentColor" d="M8.25 5.00055C5.93257 5.00586 4.69253 5.06286 3.77772 5.67412C3.34096 5.96596 2.96596 6.34096 2.67412 6.77772C2 7.78661 2 9.19108 2 12C2 14.8089 2 16.2134 2.67412 17.2223C2.96596 17.659 3.34096 18.034 3.77772 18.3259C4.69253 18.9371 5.93258 18.9941 8.25 18.9995V14.9055C6.95608 14.5725 6 13.3979 6 12C6 10.6021 6.95608 9.42755 8.25 9.09451V5.00055Z"/><path fill="currentColor" d="M9.75 19L14.25 19V5H9.75V19Z"/><path fill="currentColor" d="M15.75 5.00055V9.09451C17.0439 9.42755 18 10.6021 18 12C18 13.3979 17.0439 14.5725 15.75 14.9055V18.9995C18.0674 18.9941 19.3075 18.9371 20.2223 18.3259C20.659 18.034 21.034 17.659 21.3259 17.2223C22 16.2134 22 14.8089 22 12C22 9.19107 22 7.78661 21.3259 6.77772C21.034 6.34096 20.659 5.96595 20.2223 5.67412C19.3075 5.06286 18.0674 5.00586 15.75 5.00055Z"/></symbol>
+  <symbol id="ds-i-bike" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" d="M16 4C16 5.10457 15.1046 6 14 6C12.8954 6 12 5.10457 12 4C12 2.89543 12.8954 2 14 2C15.1046 2 16 2.89543 16 4Z"/><path fill="currentColor" fill-rule="evenodd" d="M10.919 8.50596C10.0125 7.78435 8.67587 8.04212 8.10274 9.04908C7.54795 10.0238 7.96038 11.2644 8.98833 11.713L12.079 13.0616C13.4092 13.6421 14.0214 15.1873 13.4497 16.5213L12.6894 18.2954C12.5262 18.6762 12.0853 18.8525 11.7046 18.6894C11.3238 18.5262 11.1475 18.0853 11.3106 17.7046L12.071 15.9304C12.3179 15.3544 12.0535 14.6871 11.4791 14.4364L8.38842 13.0878C6.54363 12.2828 5.80347 10.0564 6.79911 8.30709C7.82766 6.49997 10.2264 6.03738 11.8532 7.3324L14.0116 9.05057C14.1738 9.1797 14.375 9.25 14.5823 9.25H18.5C18.9142 9.25 19.25 9.58579 19.25 10C19.25 10.4142 18.9142 10.75 18.5 10.75H14.5823C14.0356 10.75 13.5051 10.5646 13.0773 10.2241L10.919 8.50596ZM6 15.75C4.75736 15.75 3.75 16.7574 3.75 18C3.75 19.2426 4.75736 20.25 6 20.25C7.24264 20.25 8.25 19.2426 8.25 18C8.25 16.7574 7.24264 15.75 6 15.75ZM2.25 18C2.25 15.9289 3.92893 14.25 6 14.25C8.07107 14.25 9.75 15.9289 9.75 18C9.75 20.0711 8.07107 21.75 6 21.75C3.92893 21.75 2.25 20.0711 2.25 18ZM18 15.75C16.7574 15.75 15.75 16.7574 15.75 18C15.75 19.2426 16.7574 20.25 18 20.25C19.2426 20.25 20.25 19.2426 20.25 18C20.25 16.7574 19.2426 15.75 18 15.75ZM14.25 18C14.25 15.9289 15.9289 14.25 18 14.25C20.0711 14.25 21.75 15.9289 21.75 18C21.75 20.0711 20.0711 21.75 18 21.75C15.9289 21.75 14.25 20.0711 14.25 18Z" clip-rule="evenodd"/></g></symbol>
+</svg>
+
+<header class="ds-header">
+  <a class="ds-logo ds-text-logo" href="index.html" aria-label="держи — на главную">держи</a>
+
+  <a class="ds-btn ds-btn--business" href="#">
+    <svg class="ds-btn__icon" aria-hidden="true"><use href="#ds-i-case"/></svg>
+    <span class="ds-text-label">Бизнесу</span>
+  </a>
+
+  <!-- Поиск — кнопка, не поле ввода: клик открывает страницу поиска (решение) -->
+  <a class="ds-btn ds-search" href="#">
+    <svg class="ds-search__icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M18.5 18.5 25 25"/></svg>
+    <span class="ds-search__label ds-text-label">Поиск</span>
+  </a>
+
+  <a class="ds-btn ds-btn--address" href="#" aria-label="Выбрать адрес">
+    <svg class="ds-btn__icon" aria-hidden="true"><use href="#ds-i-map"/></svg>
+    <span class="ds-text-label">Выбрать адрес</span>
+  </a>
+
+  <a class="ds-btn ds-btn--icon" href="coupons.html" aria-label="Промокоды">
+    <svg class="ds-btn__icon" aria-hidden="true"><use href="#ds-i-ticket"/></svg>
+  </a>
+
+  <a class="ds-btn ds-btn--icon" href="#" aria-label="Язык">
+    <svg class="ds-btn__icon" aria-hidden="true"><use href="#ds-i-globe"/></svg>
+  </a>
+
+  <a class="ds-btn ds-btn--login" href="id.html" aria-label="Войти">
+    <svg class="ds-btn__icon" aria-hidden="true"><use href="#ds-i-smile"/></svg>
+    <span class="ds-text-label">Войти</span>
+  </a>
+</header>
+
+<div class="ds-layout">
+  <main class="ds-main">
+
+    <div class="ds-categories-wrap">
+      <nav class="ds-categories" aria-label="Категории" data-feed>
+        <a class="ds-category ds-category--food" href="#restaurants">
+          <h2 class="ds-category__title ds-text-heading">Рестораны</h2>
+          <!-- 3D-рендер из Figma: 565 px (141,25 % карточки 400), смещение 18 вправо, 38 вверх -->
+          <img class="ds-category__art" src="assets/img/e29687e0.png" alt="" width="565" height="565">
+        </a>
+        <a class="ds-category ds-category--market" href="#stores">
+          <h2 class="ds-category__title ds-text-heading">Магазины</h2>
+          <!-- 3D-рендер из Figma: 953 px (238,25 %), смещение 251 влево, 195 вверх -->
+          <img class="ds-category__art" src="assets/img/1ebd442d.png" alt="" width="953" height="953">
+        </a>
+        <a class="ds-category ds-category--pharmacy" href="#pharmacy">
+          <h2 class="ds-category__title ds-text-heading">Аптеки</h2>
+          <!-- 3D-рендер из Figma: 778 px (194,5 %), смещение 112 влево, 102 вверх -->
+          <img class="ds-category__art" src="assets/img/0f40d406.png" alt="" width="778" height="778">
+        </a>
+      </nav>
+      <div class="ds-categories-fade" aria-hidden="true"></div>
+    </div>
+
+    <section class="ds-section" id="restaurants" aria-label="Рестораны">
+      <div class="ds-section-title">
+        <h2 class="ds-text-heading-xl">Рестораны</h2>
+        <a class="ds-section-title__chevron ds-text-heading-xl" href="#restaurants" aria-label="Все рестораны">&gt;</a>
+      </div>
+      <div class="ds-feed-wrap">
+        <ul class="ds-feed" data-feed>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=burger-king">
+              <img class="ds-restaurant__photo" src="assets/img/5cf87c4e.png" alt="" width="386" height="271">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Бургер Кинг</h3><span class="ds-text-heading">4.9</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">800-1000р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">30мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=dodo-pizza">
+              <img class="ds-restaurant__photo" src="assets/img/restaurants/_pool/icons/dodo-pizza.png" alt="Обложка">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Додо Пицца</h3><span class="ds-text-heading">4.7</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">600-800р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">25мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=tanuki">
+              <img class="ds-restaurant__photo" src="assets/img/restaurants/_pool/icons/tanuki.png" alt="Обложка">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Тануки</h3><span class="ds-text-heading">4.8</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">900-1200р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">40мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=teremok">
+              <div class="ds-restaurant__photo ds-restaurant__photo--empty"><svg class="ds-photo-sil" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="24" r="6"/><path d="M24 70 a36 36 0 0 1 72 0 Z"/><rect x="16" y="78" width="88" height="10" rx="5"/></svg></div>
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Теремок</h3><span class="ds-text-heading">4.6</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">300-450р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">15мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=coffee-house">
+              <div class="ds-restaurant__photo ds-restaurant__photo--empty"><svg class="ds-photo-sil" viewBox="0 0 120 120" aria-hidden="true"><rect x="44" y="12" width="7" height="12" rx="3.5"/><rect x="58" y="8" width="7" height="16" rx="3.5"/><rect x="26" y="32" width="56" height="12" rx="6"/><path d="M30 50 h48 v34 a12 12 0 0 1 -12 12 h-24 a12 12 0 0 1 -12 -12 Z"/></svg></div>
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Кофе Хауз</h3><span class="ds-text-heading">4.8</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">200-350р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">10мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=tkemali">
+              <div class="ds-restaurant__photo ds-restaurant__photo--empty"><svg class="ds-photo-sil" viewBox="0 0 120 120" aria-hidden="true"><path fill-rule="evenodd" d="M10 56 Q60 118 110 56 Z M69 70 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0 Z"/></svg></div>
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Ткемали</h3><span class="ds-text-heading">4.7</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">400-600р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">20мин</span></span>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <div class="ds-feed-fade" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="stores" aria-label="Магазины">
+      <div class="ds-section-title">
+        <h2 class="ds-text-heading-xl">Магазины</h2>
+        <a class="ds-section-title__chevron ds-text-heading-xl" href="#stores" aria-label="Все магазины">&gt;</a>
+      </div>
+      <div class="ds-feed-wrap">
+        <ul class="ds-feed" data-feed>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=pyaterochka">
+              <img class="ds-restaurant__photo ds-restaurant__photo--icon" src="assets/img/restaurants/_pool/icons/pyaterochka.png" alt="Обложка">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Пятёрочка</h3><span class="ds-text-heading">4.7</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">500-800р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">45мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=vkusvill">
+              <img class="ds-restaurant__photo" src="assets/img/restaurants/_pool/icons/vkusvill.png" alt="Обложка">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">ВкусВилл</h3><span class="ds-text-heading">4.8</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">600-900р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">50мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=samokat">
+              <img class="ds-restaurant__photo" src="assets/img/restaurants/_pool/icons/samokat.png" alt="Обложка">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Самокат</h3><span class="ds-text-heading">4.5</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">300-600р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">30мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=ceh-85">
+              <img class="ds-restaurant__photo" src="assets/img/restaurants/_pool/icons/ceh-85.png" alt="Обложка">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Цех 85</h3><span class="ds-text-heading">4.9</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">400-700р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">35мин</span></span>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <div class="ds-feed-fade" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="pharmacy" aria-label="Аптеки">
+      <div class="ds-section-title">
+        <h2 class="ds-text-heading-xl">Аптеки</h2>
+        <a class="ds-section-title__chevron ds-text-heading-xl" href="#pharmacy" aria-label="Все аптеки">&gt;</a>
+      </div>
+      <div class="ds-feed-wrap">
+        <ul class="ds-feed" data-feed>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=rigla">
+              <div class="ds-restaurant__photo ds-restaurant__photo--empty"><svg class="ds-photo-sil" viewBox="0 0 120 120" aria-hidden="true"><rect x="47" y="18" width="26" height="84" rx="13"/><rect x="18" y="47" width="84" height="26" rx="13"/></svg></div>
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Ригла</h3><span class="ds-text-heading">4.8</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">500-900р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">60мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=36-6">
+              <div class="ds-restaurant__photo ds-restaurant__photo--empty"><svg class="ds-photo-sil" viewBox="0 0 120 120" aria-hidden="true"><path fill-rule="evenodd" d="M44 14 h32 v14 q16 10 16 34 v30 a8 8 0 0 1 -8 8 h-40 a8 8 0 0 1 -8 -8 v-30 q0 -24 16 -34 Z M46 60 h28 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 h-28 a4 4 0 0 1 -4 -4 v-14 a4 4 0 0 1 4 -4 Z"/></svg></div>
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">36,6</h3><span class="ds-text-heading">4.7</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">400-800р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">55мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=gorzdrav">
+              <img class="ds-restaurant__photo" src="assets/img/restaurants/_pool/icons/gorzdrav.png" alt="Обложка">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Горздрав</h3><span class="ds-text-heading">4.6</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">450-850р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">45мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=stolichki">
+              <div class="ds-restaurant__photo ds-restaurant__photo--empty"><svg class="ds-photo-sil" viewBox="0 0 120 120" aria-hidden="true"><path d="M16 46 h88 v8 a44 30 0 0 1 -88 0 Z"/><rect x="44" y="86" width="32" height="12" rx="4"/><rect x="56" y="12" width="12" height="46" rx="6" transform="rotate(30 62 46)"/></svg></div>
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Столички</h3><span class="ds-text-heading">4.8</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">400-900р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">40мин</span></span>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <div class="ds-feed-fade" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="users-choice" aria-label="Выбор пользователей">
+      <div class="ds-section-title">
+        <h2 class="ds-text-heading-xl">Выбор пользователей</h2>
+        <a class="ds-section-title__chevron ds-text-heading-xl" href="#users-choice" aria-label="Весь выбор пользователей">&gt;</a>
+      </div>
+      <div class="ds-feed-wrap">
+        <ul class="ds-feed" data-feed>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=burger-king">
+              <img class="ds-restaurant__photo" src="assets/img/5cf87c4e.png" alt="" width="386" height="271">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Бургер Кинг</h3><span class="ds-text-heading">4.9</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">800-1000р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">30мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=fournier">
+              <div class="ds-restaurant__photo ds-restaurant__photo--empty"><svg class="ds-photo-sil" viewBox="0 0 120 120" aria-hidden="true"><path fill-rule="evenodd" d="M18 58 a14 14 0 0 1 14 -14 h56 a14 14 0 0 1 14 14 v34 a6 6 0 0 1 -6 6 h-72 a6 6 0 0 1 -6 -6 Z M40 62 L54 49 L59 54 L45 67 Z M64 62 L78 49 L83 54 L69 67 Z"/></svg></div>
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Fournier</h3><span class="ds-text-heading">4.9</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">400-700р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">35мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=sushi-wok">
+              <img class="ds-restaurant__photo" src="assets/img/restaurants/_pool/icons/sushi-wok.png" alt="Обложка">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Суши Wok</h3><span class="ds-text-heading">4.8</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">900-1200р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">40мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=coffee-house">
+              <div class="ds-restaurant__photo ds-restaurant__photo--empty"><svg class="ds-photo-sil" viewBox="0 0 120 120" aria-hidden="true"><rect x="44" y="12" width="7" height="12" rx="3.5"/><rect x="58" y="8" width="7" height="16" rx="3.5"/><rect x="26" y="32" width="56" height="12" rx="6"/><path d="M30 50 h48 v34 a12 12 0 0 1 -12 12 h-24 a12 12 0 0 1 -12 -12 Z"/></svg></div>
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Кофе Хауз</h3><span class="ds-text-heading">4.8</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">200-350р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">10мин</span></span>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <div class="ds-feed-fade" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="new" aria-label="Новинки">
+      <div class="ds-section-title">
+        <h2 class="ds-text-heading-xl">Новинки</h2>
+        <a class="ds-section-title__chevron ds-text-heading-xl" href="#new" aria-label="Все новинки">&gt;</a>
+      </div>
+      <div class="ds-feed-wrap">
+        <ul class="ds-feed" data-feed>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=yami-yami">
+              <img class="ds-restaurant__photo" src="assets/img/restaurants/_pool/icons/yami-yami.png" alt="Обложка">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Yami Yami</h3><span class="ds-text-heading">4.6</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">700-900р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">35мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=mnogo-lososya">
+              <img class="ds-restaurant__photo" src="assets/img/restaurants/_pool/icons/mnogo-lososya.png" alt="Обложка">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Много Лосося</h3><span class="ds-text-heading">4.7</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">600-800р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">25мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=bublik">
+              <div class="ds-restaurant__photo ds-restaurant__photo--empty"><svg class="ds-photo-sil" viewBox="0 0 120 120" aria-hidden="true"><path fill-rule="evenodd" d="M60 30 a32 32 0 1 0 0.1 0 Z M60 52 a10 10 0 1 1 -0.1 0 Z"/></svg></div>
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Bublik</h3><span class="ds-text-heading">4.5</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">200-400р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">15мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=stolle">
+              <img class="ds-restaurant__photo" src="assets/img/restaurants/_pool/icons/stolle.png" alt="Обложка">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Штолле</h3><span class="ds-text-heading">4.6</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">300-500р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">20мин</span></span>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <div class="ds-feed-fade" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="nearby" aria-label="Рядом">
+      <div class="ds-section-title">
+        <h2 class="ds-text-heading-xl">Рядом</h2>
+        <a class="ds-section-title__chevron ds-text-heading-xl" href="#nearby" aria-label="Всё рядом">&gt;</a>
+      </div>
+      <div class="ds-feed-wrap">
+        <ul class="ds-feed" data-feed>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=stars-coffee">
+              <img class="ds-restaurant__photo" src="assets/img/restaurants/_pool/icons/stars-coffee.png" alt="Обложка">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Stars Coffee</h3><span class="ds-text-heading">4.8</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">200-350р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">10мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=teremok">
+              <div class="ds-restaurant__photo ds-restaurant__photo--empty"><svg class="ds-photo-sil" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="24" r="6"/><path d="M24 70 a36 36 0 0 1 72 0 Z"/><rect x="16" y="78" width="88" height="10" rx="5"/></svg></div>
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Теремок</h3><span class="ds-text-heading">4.6</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">300-450р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">15мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=tkemali">
+              <div class="ds-restaurant__photo ds-restaurant__photo--empty"><svg class="ds-photo-sil" viewBox="0 0 120 120" aria-hidden="true"><path fill-rule="evenodd" d="M10 56 Q60 118 110 56 Z M69 70 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0 Z"/></svg></div>
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Ткемали</h3><span class="ds-text-heading">4.7</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">400-600р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">20мин</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="ds-restaurant" href="restaurant.html?r=dodo-pizza">
+              <img class="ds-restaurant__photo" src="assets/img/restaurants/_pool/icons/dodo-pizza.png" alt="Обложка">
+              <div class="ds-restaurant__name"><h3 class="ds-text-heading">Додо Пицца</h3><span class="ds-text-heading">4.7</span></div>
+              <div class="ds-restaurant__meta">
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-money"/></svg><span class="ds-text-meta">600-800р</span></span>
+                <span class="ds-restaurant__item"><svg class="ds-restaurant__icon" aria-hidden="true"><use href="#ds-i-bike"/></svg><span class="ds-text-meta">25мин</span></span>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <div class="ds-feed-fade" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="ds-rail">
+    <section class="ds-panel" aria-label="История заказов">
+      <div class="ds-panel__head">
+        <h2 class="ds-text-heading">История заказов</h2>
+        <a class="ds-panel__chevron ds-text-heading" href="#" aria-label="Вся история заказов">&gt;</a>
+      </div>
+      <!-- Силуэт пакета по спецификации пустого состояния: корпус 463,5 × 425,5,
+           ручка штрихом 40 px. В макете пакет обрезан правым краем панели на 100 px. -->
+      <svg class="ds-empty__art" width="463.5" height="525.5" viewBox="0 0 463.5 525.5" aria-hidden="true">
+        <path d="M151.75 100 A 80 80 0 0 1 311.75 100" fill="none" stroke="currentColor" stroke-width="40"/>
+        <rect x="0" y="100" width="463.5" height="425.5" fill="currentColor"/>
+      </svg>
+      <p class="ds-empty__text ds-text-heading">Тут пока пусто:(</p>
+    </section>
+
+    <a class="ds-cart" href="#">
+      <span class="ds-text-heading">Корзина</span>
+      <span class="ds-cart__hint ds-text-heading">Пока пусто</span>
+    </a>
+  </aside>
+</div>
+
+<script>
+  // Затухание показывает, что дальше есть ещё карточки. Когда лента прокручена до конца,
+  // оно скрывается (предл.: признак конца списка в системе не определён).
+  // Ленты помечены атрибутом data-feed.
+  document.querySelectorAll("[data-feed]").forEach(function (feed) {
+    var wrap = feed.parentElement;
+    var update = function () {
+      var atEnd = feed.scrollLeft + feed.clientWidth >= feed.scrollWidth - 1;
+      wrap.classList.toggle("is-end", atEnd);
+    };
+    feed.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("load", update);
+    update();
+  });
+</script>
+
+  <script src="js/no-copy.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+/* Дизайн-токены «держи», версия 1.
+   Файл собран из references/tokens.json скриптом scripts/build-css.mjs — вручную не править.
+   Статусы значений: references/decisions.md.
+   Шрифт Mabry Pro в плагин не входит — подключите его отдельно. */
+
+/* Шрифт берётся с машины, если установлен. Прямое обращение по имени семейства встроенный
+   браузер ZCode не находит, а по имени начертания находит. */
+@font-face {
+  font-family: "Mabry Pro";
+  font-weight: 700;
+  src: local("MabryPro-Bold"), local("Mabry Pro Bold"), local("Mabry Pro");
+}
+
+:root {
+
+  /* Базовые цвета */
+  --ds-color-white: #FFFFFF;
+  --ds-color-gray-100: #F0F0F0;
+  --ds-color-gray-200: #DFDFDF;
+  --ds-color-gray-500: #707070;
+  --ds-color-gray-900: #1E1E1E;
+  /* «Бесплатно» и успех. */
+  --ds-color-green-500: #00BB19;
+  /* Цвет бренда; единственная роль в системе — ошибка. */
+  --ds-color-red-500: #BF2828;
+  /* Предупреждение. */
+  --ds-color-amber-500: #F2A20C;
+
+  /* Прозрачность */
+  --ds-opacity-10: 0.1;
+  --ds-opacity-50: 0.5;
+  /* предл.: нажатие на плашку корзины. */
+  --ds-opacity-80: 0.8;
+  /* предл.: наведение на плашку корзины. */
+  --ds-opacity-90: 0.9;
+
+  /* Отступы */
+  /* предл.: база шкалы, в макете не используется. */
+  --ds-space-5: 5px;
+  --ds-space-10: 10px;
+  --ds-space-15: 15px;
+  --ds-space-20: 20px;
+  --ds-space-25: 25px;
+  --ds-space-30: 30px;
+  --ds-space-40: 40px;
+  --ds-space-60: 60px;
+
+  /* Радиусы */
+  --ds-radius-surface: 45px;
+  /* Капсула: половина высоты контролов шапки 76 px. */
+  --ds-radius-control: 38px;
+  --ds-radius-pill: 9999px;
+  /* предл.: скругление только сверху; в макете 45 px со всех сторон. */
+  --ds-radius-photo: 45px 45px 0 0;
+
+  /* Толщина линий */
+  --ds-border-width-1: 1px;
+  --ds-border-width-2: 2px;
+  --ds-border-width-4: 4px;
+
+  /* Размеры */
+  /* Родная сетка набора Solar; в интерфейсе не используется. */
+  --ds-size-icon-24: 24px;
+  --ds-size-icon-30: 30px;
+  --ds-size-icon-44: 44px;
+  --ds-size-loupe-icon: 28px;
+  --ds-size-control-height: 76px;
+  --ds-size-search-trigger-width: 542px;
+  --ds-size-header-height: 100px;
+  /* предл.: центрирование контролов; в макете 12 и 13 px. */
+  --ds-size-header-padding-y: 12px;
+  --ds-size-rail-width: 489px;
+  --ds-size-bar-height: 90px;
+  --ds-size-card-category: 400px;
+  --ds-size-card-restaurant-width: 386px;
+  --ds-size-card-restaurant-height: 386px;
+  --ds-size-card-photo-height: 271px;
+  --ds-size-carousel-fade-width: 47px;
+
+  /* Шрифт */
+  --ds-font-family-primary: "Mabry Pro", sans-serif;
+  --ds-font-weight-bold: 700;
+  --ds-font-size-24: 24px;
+  --ds-font-size-32: 32px;
+  --ds-font-size-40: 40px;
+  --ds-font-size-64: 64px;
+  --ds-font-size-72: 72px;
+
+  /* Текстовые стили */
+  --ds-text-style-logo: var(--ds-font-weight-bold) var(--ds-font-size-72)/72px var(--ds-font-family-primary);
+  --ds-text-style-logo-size: var(--ds-font-size-72);
+  --ds-text-style-logo-line-height: 72px;
+  --ds-text-style-logo-weight: var(--ds-font-weight-bold);
+  --ds-text-style-logo-letter-spacing: 0;
+  --ds-text-style-heading-xl: var(--ds-font-weight-bold) var(--ds-font-size-64)/64px var(--ds-font-family-primary);
+  --ds-text-style-heading-xl-size: var(--ds-font-size-64);
+  --ds-text-style-heading-xl-line-height: 64px;
+  --ds-text-style-heading-xl-weight: var(--ds-font-weight-bold);
+  --ds-text-style-heading-xl-letter-spacing: 0;
+  --ds-text-style-heading: var(--ds-font-weight-bold) var(--ds-font-size-40)/40px var(--ds-font-family-primary);
+  --ds-text-style-heading-size: var(--ds-font-size-40);
+  --ds-text-style-heading-line-height: 40px;
+  --ds-text-style-heading-weight: var(--ds-font-weight-bold);
+  --ds-text-style-heading-letter-spacing: 0;
+  --ds-text-style-label: var(--ds-font-weight-bold) var(--ds-font-size-32)/32px var(--ds-font-family-primary);
+  --ds-text-style-label-size: var(--ds-font-size-32);
+  --ds-text-style-label-line-height: 32px;
+  --ds-text-style-label-weight: var(--ds-font-weight-bold);
+  --ds-text-style-label-letter-spacing: 0;
+  /* предл.: интервал 30 px; в макете принадлежал SF Pro. */
+  --ds-text-style-meta: var(--ds-font-weight-bold) var(--ds-font-size-24)/30px var(--ds-font-family-primary);
+  --ds-text-style-meta-size: var(--ds-font-size-24);
+  --ds-text-style-meta-line-height: 30px;
+  --ds-text-style-meta-weight: var(--ds-font-weight-bold);
+  --ds-text-style-meta-letter-spacing: 0;
+
+  /* Роли: на них ссылаются компоненты */
+  --ds-semantic-bg-page: var(--ds-color-white);
+  --ds-semantic-bg-surface: var(--ds-color-gray-100);
+  --ds-semantic-bg-surface-inverse: var(--ds-color-gray-900);
+  --ds-semantic-bg-control: var(--ds-color-white);
+  --ds-semantic-bg-control-hover: var(--ds-color-gray-100);
+  --ds-semantic-bg-control-active: var(--ds-color-gray-900);
+  --ds-semantic-bg-free-subtle: rgba(0, 187, 25, 0.1);
+  /* предл. по образцу плашки «бесплатно». */
+  --ds-semantic-bg-success-subtle: rgba(0, 187, 25, 0.1);
+  /* предл. по образцу плашки «бесплатно». */
+  --ds-semantic-bg-error-subtle: rgba(191, 40, 40, 0.1);
+  /* предл. по образцу плашки «бесплатно». */
+  --ds-semantic-bg-warning-subtle: rgba(242, 162, 12, 0.1);
+  /* предл. по образцу плашки «бесплатно». */
+  --ds-semantic-bg-info-subtle: rgba(30, 30, 30, 0.1);
+  --ds-semantic-text-primary: var(--ds-color-gray-900);
+  --ds-semantic-text-secondary: var(--ds-color-gray-500);
+  --ds-semantic-text-inverse: var(--ds-color-white);
+  --ds-semantic-text-inverse-secondary: rgba(255, 255, 255, 0.5);
+  --ds-semantic-text-free: var(--ds-color-green-500);
+  --ds-semantic-text-success: var(--ds-color-green-500);
+  --ds-semantic-text-error: var(--ds-color-red-500);
+  --ds-semantic-text-warning: var(--ds-color-amber-500);
+  --ds-semantic-text-info: var(--ds-color-gray-900);
+  --ds-semantic-border-control: var(--ds-color-gray-900);
+  --ds-semantic-border-divider: var(--ds-color-gray-900);
+  --ds-semantic-border-free: var(--ds-color-green-500);
+  /* предл. */
+  --ds-semantic-border-success: var(--ds-color-green-500);
+  /* предл. */
+  --ds-semantic-border-error: var(--ds-color-red-500);
+  /* предл. */
+  --ds-semantic-border-warning: var(--ds-color-amber-500);
+  /* предл. */
+  --ds-semantic-border-info: var(--ds-color-gray-900);
+  /* предл. */
+  --ds-semantic-border-focus: var(--ds-color-gray-900);
+  --ds-semantic-icon-primary: var(--ds-color-gray-900);
+  --ds-semantic-icon-inverse: var(--ds-color-white);
+
+  /* Компонент: кнопка контурная */
+  --ds-button-height: var(--ds-size-control-height);
+  /* В макете у «Войти» отступ слева 14 px. */
+  --ds-button-padding-x: var(--ds-space-20);
+  /* Производное: (76 − 2 × 2 − 44) / 2. */
+  --ds-button-padding-y: 14px;
+  /* В макете у «Войти» 14 px. */
+  --ds-button-gap: var(--ds-space-20);
+  --ds-button-radius: var(--ds-radius-control);
+  --ds-button-icon-size: var(--ds-size-icon-44);
+  --ds-button-icon-only-size: 76px;
+  --ds-button-icon-only-padding: 14px;
+  --ds-button-bg: var(--ds-semantic-bg-control);
+  --ds-button-bg-hover: var(--ds-semantic-bg-control-hover);
+  --ds-button-bg-active: var(--ds-semantic-bg-control-active);
+  --ds-button-border-color: var(--ds-semantic-border-control);
+  --ds-button-border-width: var(--ds-border-width-2);
+  --ds-button-text-style: var(--ds-text-style-label);
+  --ds-button-text-color: var(--ds-semantic-text-primary);
+  --ds-button-icon-color: var(--ds-semantic-icon-primary);
+  --ds-button-active-text-color: var(--ds-semantic-text-inverse);
+  --ds-button-active-icon-color: var(--ds-semantic-icon-inverse);
+  /* предл. */
+  --ds-button-disabled-color: var(--ds-color-gray-200);
+
+  /* Компонент: кнопка «Поиск» */
+  --ds-search-trigger-width: var(--ds-size-search-trigger-width);
+  --ds-search-trigger-height: var(--ds-size-control-height);
+  --ds-search-trigger-padding-x: var(--ds-space-20);
+  --ds-search-trigger-icon-size: var(--ds-size-loupe-icon);
+  --ds-search-trigger-text-style: var(--ds-text-style-label);
+  /* Решение; точный центр вместо сдвига на 3,5 px — предл. */
+  --ds-search-trigger-text-align: center;
+
+  /* Компонент: шапка */
+  --ds-header-height: var(--ds-size-header-height);
+  --ds-header-position: sticky;
+  --ds-header-padding-x: var(--ds-space-30);
+  --ds-header-gap: var(--ds-space-30);
+  --ds-header-control-height: var(--ds-size-control-height);
+  --ds-header-bg: var(--ds-semantic-bg-page);
+  --ds-header-border-bottom-width: var(--ds-border-width-1);
+  --ds-header-border-bottom-color: var(--ds-semantic-border-divider);
+  --ds-header-logo-text-style: var(--ds-text-style-logo);
+
+  /* Компонент: карточка категории */
+  --ds-category-card-size: var(--ds-size-card-category);
+  --ds-category-card-aspect-ratio: 1 / 1;
+  --ds-category-card-radius: var(--ds-radius-surface);
+  --ds-category-card-bg: var(--ds-semantic-bg-surface);
+  --ds-category-card-padding: var(--ds-space-30);
+  --ds-category-card-title-text-style: var(--ds-text-style-heading);
+  --ds-category-card-title-color: var(--ds-semantic-text-primary);
+
+  /* Компонент: заголовок со стрелкой */
+  --ds-section-heading-inline-text-style: var(--ds-text-style-heading-xl);
+  --ds-section-heading-inline-chevron: ">";
+  --ds-section-heading-inline-gap: var(--ds-space-30);
+  /* Только после ряда карточек категорий. */
+  --ds-section-heading-inline-margin-top: var(--ds-space-40);
+  /* предл.: когда заголовок — первый блок под шапкой. */
+  --ds-section-heading-inline-margin-top-first: var(--ds-space-30);
+  --ds-section-heading-inline-margin-bottom: var(--ds-space-30);
+  --ds-section-heading-edge-text-style: var(--ds-text-style-heading);
+  --ds-section-heading-edge-chevron: ">";
+  --ds-section-heading-edge-inset: var(--ds-space-30);
+
+  /* Компонент: карточка ресторана */
+  --ds-restaurant-card-width: var(--ds-size-card-restaurant-width);
+  --ds-restaurant-card-height: var(--ds-size-card-restaurant-height);
+  --ds-restaurant-card-radius: var(--ds-radius-surface);
+  --ds-restaurant-card-bg: var(--ds-semantic-bg-surface);
+  --ds-restaurant-card-photo-height: var(--ds-size-card-photo-height);
+  --ds-restaurant-card-photo-radius: var(--ds-radius-photo);
+  --ds-restaurant-card-padding-x: var(--ds-space-20);
+  --ds-restaurant-card-padding-bottom: var(--ds-space-20);
+  --ds-restaurant-card-photo-to-name: var(--ds-space-15);
+  --ds-restaurant-card-name-to-meta: var(--ds-space-10);
+  --ds-restaurant-card-title-text-style: var(--ds-text-style-heading);
+  --ds-restaurant-card-title-color: var(--ds-semantic-text-primary);
+  --ds-restaurant-card-rating-text-style: var(--ds-text-style-heading);
+  --ds-restaurant-card-meta-text-style: var(--ds-text-style-meta);
+  --ds-restaurant-card-meta-color: var(--ds-semantic-text-primary);
+  --ds-restaurant-card-meta-icon-size: var(--ds-size-icon-30);
+  /* предл.; в макете 10 и 6. */
+  --ds-restaurant-card-meta-gap: var(--ds-space-20);
+
+  /* Компонент: лента */
+  --ds-carousel-item-width: var(--ds-size-card-restaurant-width);
+  /* В макете первый промежуток ленты 29 px. */
+  --ds-carousel-gap: var(--ds-space-30);
+  --ds-carousel-fade-width: var(--ds-size-carousel-fade-width);
+  --ds-carousel-fade-color: var(--ds-semantic-bg-page);
+  --ds-carousel-fade-gradient: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 84%);
+  --ds-carousel-scrollbar: hidden;
+  --ds-carousel-arrows: none;
+
+  /* Компонент: боковая панель */
+  --ds-side-panel-width: var(--ds-size-rail-width);
+  --ds-side-panel-height: calc(100vh - 280px);
+  --ds-side-panel-radius: var(--ds-radius-surface);
+  --ds-side-panel-bg: var(--ds-semantic-bg-surface);
+  --ds-side-panel-padding: var(--ds-space-30);
+
+  /* Компонент: пустое состояние */
+  --ds-empty-state-illustration-color: var(--ds-color-gray-200);
+  --ds-empty-state-text-style: var(--ds-text-style-heading);
+  --ds-empty-state-text-color: var(--ds-semantic-text-secondary);
+  --ds-empty-state-text-align: center;
+
+  /* Компонент: плашка корзины */
+  --ds-cart-bar-width: var(--ds-size-rail-width);
+  --ds-cart-bar-height: var(--ds-size-bar-height);
+  /* Капсула: половина высоты 90 px. */
+  --ds-cart-bar-radius: 45px;
+  --ds-cart-bar-bg: var(--ds-semantic-bg-surface-inverse);
+  --ds-cart-bar-padding-x: var(--ds-space-30);
+  --ds-cart-bar-padding-y: var(--ds-space-25);
+  --ds-cart-bar-gap: var(--ds-space-60);
+  --ds-cart-bar-text-style: var(--ds-text-style-heading);
+  --ds-cart-bar-primary-color: var(--ds-semantic-text-inverse);
+  --ds-cart-bar-secondary-color: var(--ds-semantic-text-inverse-secondary);
+  /* предл. */
+  --ds-cart-bar-hover-opacity: var(--ds-opacity-90);
+  /* предл. */
+  --ds-cart-bar-active-opacity: var(--ds-opacity-80);
+
+  /* Компонент: инфо-плашка */
+  --ds-info-badge-height: var(--ds-size-bar-height);
+  /* Капсула: половина высоты 90 px. */
+  --ds-info-badge-radius: 45px;
+  --ds-info-badge-padding-x: var(--ds-space-30);
+  --ds-info-badge-padding-y: var(--ds-space-25);
+  --ds-info-badge-bg: var(--ds-semantic-bg-free-subtle);
+  --ds-info-badge-border-color: var(--ds-semantic-border-free);
+  --ds-info-badge-border-width: var(--ds-border-width-4);
+  --ds-info-badge-text-style: var(--ds-text-style-heading);
+  --ds-info-badge-text-color: var(--ds-semantic-text-free);
+
+  /* Кольцо фокуса — предл. */
+  --ds-focus-ring-width: 2px;
+  --ds-focus-ring-offset: 4px;
+  --ds-focus-ring-style: solid;
+  --ds-focus-ring-color: var(--ds-semantic-border-focus);
+
+  /* Анимации — предл. */
+  --ds-motion-duration-fast: 100ms;
+  --ds-motion-duration-short: 200ms;
+  --ds-motion-duration-medium: 300ms;
+  --ds-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Слои — предл. */
+  --ds-z-index-base: 0;
+  --ds-z-index-fade: 1;
+  --ds-z-index-rail: 10;
+  --ds-z-index-header: 20;
+}
+
+/* Текстовые стили: повесь класс на элемент */
+.ds-text-logo {
+  font: var(--ds-text-style-logo);
+  letter-spacing: var(--ds-text-style-logo-letter-spacing);
+}
+.ds-text-heading-xl {
+  font: var(--ds-text-style-heading-xl);
+  letter-spacing: var(--ds-text-style-heading-xl-letter-spacing);
+}
+.ds-text-heading {
+  font: var(--ds-text-style-heading);
+  letter-spacing: var(--ds-text-style-heading-letter-spacing);
+}
+.ds-text-label {
+  font: var(--ds-text-style-label);
+  letter-spacing: var(--ds-text-style-label-letter-spacing);
+}
+.ds-text-meta {
+  font: var(--ds-text-style-meta);
+  letter-spacing: var(--ds-text-style-meta-letter-spacing);
+}
+
+/* База макета: ds-page на body, ds-padded на контейнере содержимого */
+.ds-page {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ds-semantic-bg-page);
+  color: var(--ds-semantic-text-primary);
+  font-family: var(--ds-font-family-primary);
+}
+.ds-padded {
+  box-sizing: border-box;
+  padding: var(--ds-space-30);
+}
+
+/* Изображения нельзя выделить или перетащить (просьба владельца);
+   правый клик и перетаскивание блокирует js/no-copy.js на всех страницах */
+img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}

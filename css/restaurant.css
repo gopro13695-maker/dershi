@@ -1,0 +1,188 @@
+/* Страница ресторана — кадр Figma «restourant» (36:706), эталон 1920 × 1080.
+   Шапка, лента, панель истории и корзина — компоненты главной (css/main.css),
+   плашка доставки — infoBadge.* по токенам.
+
+   Секции идут в потоке (заголовок → ряд карточек → отступ 40), поэтому при
+   прокрутке карточки не наезжают на заголовки. Плашка доставки закреплена
+   относительно окна на одной линии с корзиной; затухание ряда живёт внутри
+   ряда и стоит по слоям ниже закреплённых элементов (правки владельца). */
+
+/* Подпись поиска в этом кадре на x=673 (не по центру поля, как на главной):
+   2 обводка + 124. Лупа — 38,7 px, как на главной (решение владельца о размере;
+   в макете кадра она ещё 28 px). */
+.ds-search__label {
+  left: 124px;
+  right: auto;
+  text-align: left;
+}
+
+/* ===== Область содержимого ===== */
+/* Слева 30; справа 30 + колонка 489: ряд карточек идёт до края колонки (x=1401),
+   тексты — рейтинг и плашка — заканчиваются на 1371. Снизу 150: последний ряд
+   прокручивается выше закреплённых плашки и корзины (их верх — окно − 120). */
+.rst-layout {
+  padding: var(--ds-space-30) calc(var(--ds-size-rail-width) + var(--ds-space-30)) 150px var(--ds-space-30);
+}
+
+/* ===== Заголовок: «<», название, рейтинг ===== */
+.rst-title {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding-right: var(--ds-space-30); /* рейтинг заканчивается на x=1371 */
+  font-size: 96px; /* размер кадра; текстового стиля на 96 px в системе нет */
+  line-height: 96px;
+  white-space: nowrap;
+  color: var(--ds-semantic-text-primary);
+}
+.rst-title__back {
+  flex: none;
+  margin-right: 42px; /* «<» на 30, название на 127 */
+  color: inherit;
+  text-decoration: none;
+}
+/* длинное название усекается — предл.: правила в системе нет */
+.rst-title__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rst-title__rate {
+  flex: none;
+  margin-left: auto;
+}
+
+/* ===== Секция меню: заголовок с шевроном + ряд карточек ===== */
+.rst-section { margin-top: var(--ds-space-40); } /* 226 → 266, 863 → 903 */
+.rst-section-title {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font: var(--ds-text-style-heading-xl);
+  white-space: nowrap;
+  color: var(--ds-semantic-text-primary);
+}
+.rst-section-title__more {
+  margin: 0 0 0 var(--ds-space-30); /* «Популярное» 30..397, шеврон на 427 */
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer; /* предл.: действие шеврона в макете не показано */
+}
+.rst-row-wrap { margin-top: 33px; } /* 330 → 363 */
+.ds-feed.rst-row { gap: 29px; } /* между карточками товара 29 (макет кадра; в carousel.gap 30) */
+.rst-row-wrap .ds-feed-fade { width: 81px; } /* Rectangle 6: 81 px (в carousel — 47) */
+
+/* ===== Карточка товара ===== */
+/* Компонента в системе нет — размеры кадра: 386×500, ширина и радиус совпадают
+   с карточкой ресторана. Карточка белая на белом, как в макете. */
+.rst-card {
+  position: relative;
+  flex: none;
+  width: var(--ds-restaurant-card-width);
+  height: 500px;
+  overflow: hidden;
+  border-radius: var(--ds-restaurant-card-radius);
+  background: var(--ds-semantic-bg-page);
+}
+/* Rectangle 4 — место под фото блюда 386×271 (фото подтягиваются позже);
+   внутри Rectangle 29 — заглушка 386×240, #D9D9D9. Радиус 45 со всех сторон,
+   как в кадре (radius.photo системы скругляет только верхние углы). */
+.rst-card__photo-slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--ds-restaurant-card-width);
+  height: var(--ds-restaurant-card-photo-height);
+  overflow: hidden;
+  border-radius: var(--ds-radius-surface);
+}
+.rst-card__photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%; /* вся высота слота: блюдо вписывается целиком, не обрезается */
+  border-radius: var(--ds-radius-surface);
+  object-fit: contain; /* фото блюд Додо — квадрат на прозрачном/белом фоне */
+  object-position: center;
+  display: block;
+  background: #ffffff;
+}
+.rst-card__name,
+.rst-card__price,
+.rst-card__weight {
+  position: absolute;
+  font: var(--ds-text-style-heading);
+  white-space: nowrap;
+  color: var(--ds-semantic-text-primary);
+}
+.rst-card__name {
+  left: 0;
+  top: 275px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis; /* усечение — предл.: правила в системе нет */
+}
+.rst-card__price { left: 0; top: 350px; }
+.rst-card__weight {
+  left: 0;
+  right: 0;
+  top: 350px;
+  text-align: right; /* «100гр.» заканчивается на правом крае карточки */
+  color: var(--ds-semantic-text-secondary);
+}
+/* Кнопка «+»: 386×90, r563, SF Pro Display Regular 64 — макет кадра.
+   Знак центрирован по кнопке: flex + padding-bottom 10px компенсирует нижнее
+   положение глифа «+» в SF Pro Display (замер: центр знака на 5px ниже центра
+   кнопки; при замене шрифта значение перезамерить). */
+.rst-card__add {
+  position: absolute;
+  left: 0;
+  top: 410px; /* 500 − 90: прижата к низу карточки */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-restaurant-card-width);
+  height: 90px;
+  padding: 0 0 10px;
+  border: 0;
+  border-radius: 563px;
+  background: var(--ds-semantic-bg-surface); /* #F0F0F0, как в кадре */
+  font-family: "SF Pro Display", "SF Pro", sans-serif;
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1;
+  color: #4e4e4e;
+  cursor: pointer;
+}
+
+/* ===== Плашка «Доставка 0р»: infoBadge.* ===== */
+.rst-delivery {
+  position: fixed;
+  right: calc(var(--ds-size-rail-width) + var(--ds-space-30) * 2); /* правый край на x=1371 */
+  bottom: var(--ds-space-30); /* на одной линии с корзиной, не прокручивается */
+  z-index: var(--ds-z-index-rail);
+  display: flex;
+  align-items: center; /* текст центрирован по высоте */
+  box-sizing: border-box;
+  height: var(--ds-info-badge-height);
+  padding: 0 var(--ds-info-badge-padding-x);
+  border: var(--ds-info-badge-border-width) solid var(--ds-info-badge-border-color);
+  border-radius: var(--ds-info-badge-radius);
+  /* зелёный 10% поверх белой подложки кадра — содержимое не просвечивает при прокрутке */
+  background:
+    linear-gradient(var(--ds-semantic-bg-free-subtle), var(--ds-semantic-bg-free-subtle)),
+    #ffffff;
+  font: var(--ds-info-badge-text-style);
+  color: var(--ds-info-badge-text-color);
+  white-space: nowrap;
+}
+
+/* ===== Состояния — предл.: в Figma не показаны ===== */
+@media (hover: hover) {
+  .rst-card__add:hover { background: #e4e4e4; }
+  .rst-section-title__more:hover { opacity: 0.7; }
+}

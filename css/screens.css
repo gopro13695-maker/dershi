@@ -1,0 +1,584 @@
+/* Экраны из Figma: «coupons», «coupons 2», «id», «id 2», «id 3», «Мобильный».
+   Каждый экран — фиксированный кадр макета (1920×1080 / 393×852), элементы
+   стоят по координатам Figma (nodes_new.json). Адаптив для этих экранов в
+   дизайн-системе не описан — не выдумывается. */
+
+* ,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body { margin: 0; padding: 0; }
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: var(--ds-focus-ring-width) var(--ds-focus-ring-style) var(--ds-focus-ring-color);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+/* ===== Кадры ===== */
+.scr-stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #ffffff;
+  font-family: var(--ds-font-family-primary);
+  font-weight: var(--ds-font-weight-bold);
+  color: #1e1e1e;
+}
+
+/* ===== Шапка кадров (100 px, линия снизу) ===== */
+.scr-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.scr-logo {
+  position: absolute;
+  left: 30px;
+  top: 9px;
+  font-size: 72px;
+  line-height: 72px;
+}
+
+/* Кнопки шапки. Обводка — внутренняя, как strokeAlign INSIDE в Figma:
+   рисуется кольцом ::after, чтобы дети стояли от начала bbox, как в макете. */
+.scr-btn {
+  position: absolute;
+  height: 76px;
+  border-radius: 76px;
+  background: #ffffff;
+}
+
+.scr-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--bc, #1e1e1e);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.scr-btn .icn {
+  position: absolute;
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.scr-btn .txt {
+  position: absolute;
+  font-size: 32px;
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+/* Кнопка-плашка без текста (билет, глобус) */
+.scr-btn--icon {
+  width: 76px;
+}
+
+/* ===== Купон ===== */
+.scr-ticket {
+  position: absolute;
+  width: 490px;
+  height: 920px;
+  border-radius: 45px;
+  background: url("../assets/img/ticket.png") 0 0 / 100% 100% no-repeat;
+  box-shadow: -7px 4px 41.7px rgba(0, 0, 0, 0.25);
+}
+
+/* Кнопка под купоном */
+.scr-coupon-btn {
+  position: absolute;
+  top: 974px;
+  width: 336px;
+  height: 76px;
+  border-radius: 76px;
+  background: #ffffff;
+}
+
+.scr-coupon-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--bc, #1e1e1e);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.scr-coupon-btn .icn {
+  position: absolute;
+  left: 22px;
+  top: 16px;
+  width: 44px;
+  height: 44px;
+}
+
+.scr-coupon-btn .txt {
+  position: absolute;
+  left: 86px;
+  top: 22px;
+  font-size: 32px;
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+/* ===== Кадры «id»: карточка входа ===== */
+.scr-card {
+  position: absolute;
+  left: 460px;
+  top: 190px;
+  width: 1000px;
+  height: 800px;
+  background: #ffffff;
+  border-radius: 45px;
+}
+
+.scr-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid #1e1e1e;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.scr-id-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* тексты кнопок в макете отцентрованы */
+  width: 940px;
+  height: 80px;
+  border-radius: 15px;
+  background: #1e1e1e;
+  color: #ffffff;
+  font-size: 32px;
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+.scr-id-btn--gray {
+  background: #e9e9e9;
+  color: #1e1e1e;
+}
+
+.scr-id-btn .txt {
+  position: absolute;
+  top: 24px;
+  font-size: 32px;
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+.scr-id-title {
+  position: absolute;
+  left: 490px;
+  font-size: 72px;
+  line-height: 72px;
+}
+
+.scr-noacc {
+  position: absolute;
+  left: 600px;
+  top: 904px;
+  font-size: 32px;
+  line-height: 32px;
+}
+
+/* ===== Кадр «Мобильный» ===== */
+.mob-stage {
+  position: relative;
+  width: 393px;
+  height: 852px;
+  overflow: hidden;
+  background: #000000;
+  font-family: var(--ds-font-family-primary);
+  font-weight: var(--ds-font-weight-bold);
+  color: #1e1e1e;
+}
+
+.mob-sheet {
+  position: absolute;
+  left: 0;
+  top: 60px;
+  width: 393px;
+  height: 792px;
+  background: #ffffff;
+  border-radius: 45px 45px 0 0;
+}
+
+.mob-navbar {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 393px;
+  height: 60px;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.mob-navbar .txt {
+  position: absolute;
+  left: 20px;
+  top: 14px;
+  font-size: 32px;
+  line-height: 32px;
+}
+
+.mob-navbar .icn {
+  position: absolute;
+  top: 14px;
+  width: 32px;
+  height: 32px;
+}
+
+/* Категории */
+.mob-cat {
+  position: absolute;
+  background: #f0f0f0;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.mob-cat .pic {
+  position: absolute;
+  display: block;
+}
+
+.mob-cat .txt {
+  position: absolute;
+  left: 10px;
+  top: 15px;
+  font-size: 24px;
+  line-height: 24px;
+}
+
+.mob-section {
+  position: absolute;
+  left: 20px;
+  top: 455px;
+  font-size: 36px;
+  line-height: 36px;
+}
+
+.mob-section .arr {
+  position: absolute;
+  left: 208px;
+  top: 0;
+}
+
+/* Карточка ресторана */
+.mob-card {
+  position: absolute;
+  top: 503px;
+  width: 170px;
+  height: 170px;
+  background: #f0f0f0;
+  border-radius: 19.82px;
+  overflow: hidden;
+}
+
+.mob-card .pic {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 170px;
+  height: 119.35px;
+  border-radius: 19.82px;
+  object-fit: cover;
+}
+
+.mob-card .name {
+  position: absolute;
+  left: 8.81px;
+  top: 125.96px;
+  font-size: 17.62px;
+  line-height: 17.62px;
+}
+
+.mob-card .rate {
+  position: absolute;
+  left: 135.21px;
+  top: 125.96px;
+  font-size: 17.62px;
+  line-height: 17.62px;
+}
+
+.mob-card .icn-sale {
+  position: absolute;
+  left: 171.69px;
+  top: 132.69px;
+  width: 10.57px;
+  height: 10.57px;
+  color: #1c274c;
+}
+
+.mob-card .icn-check {
+  position: absolute;
+  left: 184.90px;
+  top: 132.69px;
+  width: 10.57px;
+  height: 10.57px;
+  color: #1c274c;
+}
+
+.mob-card .icn-money {
+  position: absolute;
+  left: 8.81px;
+  top: 147.98px;
+  width: 13.21px;
+  height: 13.21px;
+}
+
+.mob-card .price {
+  position: absolute;
+  left: 26.42px;
+  top: 147.98px;
+  font-family: "SF Pro", "SF Pro Display", sans-serif;
+  font-weight: 500;
+  font-size: 10.57px;
+  line-height: 13.24px;
+  color: #000000;
+}
+
+.mob-card .icn-bike {
+  position: absolute;
+  left: 112.31px;
+  top: 147.98px;
+  width: 13.21px;
+  height: 13.21px;
+}
+
+.mob-card .eta {
+  position: absolute;
+  left: 128.16px;
+  top: 147.98px;
+  font-family: "SF Pro", "SF Pro Display", sans-serif;
+  font-weight: 500;
+  font-size: 10.57px;
+  line-height: 13.24px;
+  color: #000000;
+}
+
+/* Затухание ленты справа */
+.mob-fade {
+  position: absolute;
+  left: 376px;
+  top: 488px;
+  width: 17px;
+  height: 200px;
+  background: linear-gradient(to left, #ffffff, rgba(255, 255, 255, 0));
+}
+
+/* Нижняя панель */
+.mob-downbar {
+  position: absolute;
+  left: 0;
+  top: 636px;
+  width: 393px;
+  height: 156px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 45px 45px 0 0;
+  backdrop-filter: blur(45px);
+  -webkit-backdrop-filter: blur(45px);
+}
+
+.mob-downbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #1e1e1e;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.mob-search {
+  position: absolute;
+  left: 20px;
+  top: 18px;
+  width: 354px;
+  height: 54px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 45px;
+}
+
+.mob-search::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid #000000;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.mob-search .loupe {
+  position: absolute;
+  left: 22px;
+  top: 16.5px;
+  width: 21px;
+  height: 21px;
+}
+
+.mob-search .txt {
+  position: absolute;
+  left: 140px;
+  top: 15px;
+  font-size: 24px;
+  line-height: 24px;
+}
+
+.mob-cart {
+  position: absolute;
+  left: 20px;
+  top: 82px;
+  width: 354px;
+  height: 54px;
+  background: #1e1e1e;
+  border-radius: 45px;
+}
+
+.mob-cart .txt {
+  position: absolute;
+  left: 20px;
+  top: 15px;
+  font-size: 24px;
+  line-height: 24px;
+  color: #ffffff;
+}
+
+.mob-cart .empty {
+  position: absolute;
+  left: 208px;
+  top: 15px;
+  font-size: 24px;
+  line-height: 24px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ===== Наведение — предл.: в Figma состояния не показаны, взяты подтверждённые
+   hover главной (светлая → #F0F0F0, чёрная остаётся с белым текстом) ===== */
+@media (hover: hover) {
+  .scr-btn:hover,
+  .scr-coupon-btn:hover { background-color: #f0f0f0; }
+  .scr-id-btn:hover { background-color: #f0f0f0; color: #1e1e1e; }
+}
+
+/* ===== Поля экранов входа. Вид пустого поля — макет; введённый текст — предл. ===== */
+.scr-input {
+  position: absolute;
+  display: block;
+  width: 940px;
+  height: 80px;
+  border: 0;
+  border-radius: 15px;
+  background: #e9e9e9;
+  color: #1e1e1e;
+  font: inherit;
+  font-size: 32px;
+  line-height: 32px;
+  text-align: center;
+  outline: none;
+}
+
+.scr-input::placeholder {
+  color: #636363;
+  opacity: 1;
+}
+
+.scr-input:focus-visible {
+  outline: var(--ds-focus-ring-width) var(--ds-focus-ring-style) var(--ds-focus-ring-color);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+/* Бокс цифры кода: рамка 220×340 и цифра 250px по центру — решение владельца */
+.scr-code {
+  width: 220px;
+  height: 340px;
+  border-radius: 45px;
+  padding-top: 45px; /* (340 − 250) / 2 */
+  font-size: 250px;
+  line-height: 250px;
+}
+
+.scr-form {
+  display: contents;
+}
+
+/* ===== Масштабирование кадра (решение владельца: «масштабировать») =====
+   --s ставит js/scale.js: min(1, ширина окна / ширина кадра). */
+.scr-scale {
+  position: absolute;
+  top: 0;
+  left: calc((100vw - var(--w) * var(--s, 1)) / 2);
+  transform: scale(var(--s, 1));
+  transform-origin: top left;
+}
+
+.scr-scale-body {
+  --w: 1920px;
+  height: calc(1080px * var(--s, 1));
+  overflow: hidden;
+}
+
+.mob-scale-body {
+  --w: 393px;
+  height: calc(852px * var(--s, 1));
+  overflow: hidden;
+  background: #000000;
+}
+
+/* мобильный кадр на чёрном фоне во всё окно */
+:root:has(.mob-scale-body) { background: #000000; }
+
+/* ===== Экран «держи купоны»: купон поворачивается за курсором, блик — только
+   во время поворота. Анимации в Figma не показаны — эффект по просьбе владельца
+   (3-я итерация: цветные пятна параллакса убраны, фон как в Figma; радужный
+   перелив убран ранее). Управление — js/coupons.js: --tx/--ty на купоне
+   (−1…1 от курсора), --glare 1/0 — есть ли активность курсора. ===== */
+.scr-coupons .scr-header { z-index: 3; }
+.scr-coupons .scr-ticket,
+.scr-coupons .scr-coupon-btn { z-index: 1; }
+
+/* Купон поворачивается к курсору: до 18° по каждой оси; картинка внутри
+   сдвинута и увеличена — внутренний слой уезжает против наклона (глубина) */
+.scr-coupons .scr-ticket {
+  background-size: 118% 118%;
+  background-position: calc(50% + var(--tx, 0) * -9%) calc(50% + var(--ty, 0) * -9%);
+  transform: rotateY(calc(var(--tx, 0) * 18deg)) rotateX(calc(var(--ty, 0) * -18deg)) scale(var(--ts, 1));
+  transition: transform 0.18s ease-out, background-position 0.18s ease-out;
+  will-change: transform;
+}
+.scr-coupons .scr-ticket:hover { --ts: 1.02; }
+
+/* Блик появляется только при повороте (--glare ставит js/coupons.js) и ходит
+   за курсором по купону, как отражение света: свет с той стороны, откуда курсор */
+.scr-coupons .scr-ticket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 45px;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.45) 50%, transparent 60%);
+  background-size: 320% 100%;
+  background-position: calc(50% + var(--tx, 0) * -105%) calc(50% + var(--ty, 0) * -60%);
+  opacity: var(--glare, 0);
+  transition: opacity 0.3s ease-out;
+}
+
+/* Без анимации (системная настройка): купон статичный, без блика */
+@media (prefers-reduced-motion: reduce) {
+  .scr-coupons .scr-ticket { transform: none; transition: none; background-position: 50% 50%; background-size: 100% 100%; }
+  .scr-coupons .scr-ticket::after { opacity: 0; }
+}
+/* Наклон — только для устройств с курсором */
+@media (hover: none) {
+  .scr-coupons .scr-ticket { transform: none; background-size: 100% 100%; background-position: 50% 50%; }
+  .scr-coupons .scr-ticket::after { opacity: 0; }
+}
