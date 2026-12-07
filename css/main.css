@@ -406,3 +406,8 @@ a { color: inherit; text-decoration: none; }
     pointer-events: none;
   }
 }
+
+/* ===== Масштабирование страницы под ширину окна (решение владельца
+   «масштабировать», как у кадров Figma): --s ставит js/scale.js =
+   min(1, ширина окна / 1920). zoom пересчитывает раскладку потока. ===== */
+body.ds-page { zoom: var(--s, 1); }

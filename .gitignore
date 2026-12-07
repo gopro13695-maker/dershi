@@ -12,3 +12,6 @@ plugins/
 *.sqlite-wal
 *.jsonl
 __pycache__/
+
+.vercel
+.env*
